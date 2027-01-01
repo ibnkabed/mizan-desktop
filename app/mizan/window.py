@@ -114,6 +114,7 @@ class Window:
             background_color=BACK[bool(kept.get("light"))], **place)
         self.window.events.closing += self._closing
         self.window.events.shown += lambda: self.system.title_bar(self.window, kept.get("look", "dark"), bool(kept.get("light")))
+        self.window.events.shown += lambda: self.system.fit(self.window)
         webview.start(after, gui=self.system.GUI, private_mode=False, storage_path=str(self.store.where / "webview"),
                       icon=str(ROOT / "assets" / "app.ico"))
 

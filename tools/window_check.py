@@ -14,6 +14,7 @@ import time
 from pathlib import Path
 
 MAC = sys.platform == "darwin"
+sys.stdout.reconfigure(encoding="utf-8")
 if not os.environ.get("CI"):
     sys.exit("This check runs on a cloud machine only.")
 PROGRAM, PICTURES = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
@@ -23,7 +24,7 @@ SALARY = "document.getElementById('salaryAmt')"
 TYPE = f"(() => {{ const e = {SALARY}; e.focus(); e.textContent = '%s'; e.dispatchEvent(new InputEvent('input', {{bubbles: true}})); return e.textContent; }})()"
 LOOK = "({lang: document.documentElement.lang, h1: document.querySelector('h1').textContent, look: document.documentElement.dataset.look," \
        " salary: %s.textContent, rows: document.querySelectorAll('.row').length, over: document.documentElement.scrollWidth - innerWidth," \
-       " font: document.fonts.check('700 16px Cairo'), cols: getComputedStyle(document.querySelector('.layout')).gridTemplateColumns.split(' ').length," \
+       " font: document.fonts.check('700 16px Cairo'), wide: innerWidth, cols: getComputedStyle(document.querySelector('.layout')).gridTemplateColumns.split(' ').length," \
        " auto: document.getElementById('btnAuto').classList.contains('on'), note: document.getElementById('confirmDialog').open ? document.getElementById('confirmText').textContent : ''})" % SALARY
 
 
@@ -71,7 +72,7 @@ def saved(data: Path) -> dict:
 data = WORK / "data"
 first = use(data, [{"js": LOOK, "picture": "1-first-start", "wait": 1.5}, {"js": TYPE % "7777", "wait": 0}])[0]
 assert (first["lang"], first["h1"], first["look"], first["salary"]) == ("en", "Monthly Budget", "dark", "0"), first
-assert first["rows"] > 20 and first["over"] <= 0 and first["font"] and first["cols"] == 3 and not first["auto"] and not first["note"], first
+assert first["rows"] > 20 and first["over"] <= 0 and first["font"] and first["cols"] == (3 if first["wide"] >= 1101 else 2) and not first["auto"] and not first["note"], first
 assert saved(data)["state"]["salary"] == 7777
 
 # 2. The second opening: what was saved; Arabic and the light look are kept; opening with the computer goes on and off.
@@ -116,6 +117,13 @@ else:
     import ctypes
     handle = ctypes.windll.user32.FindWindowW(None, "Mizan")
     assert handle, "no window called Mizan"
+    from ctypes import wintypes
+    window, room = wintypes.RECT(), wintypes.RECT()
+    ctypes.windll.user32.GetWindowRect(handle, ctypes.byref(window))
+    ctypes.windll.user32.SystemParametersInfoW(0x30, 0, ctypes.byref(room), 0)          # the screen without its taskbar
+    place = [(r.left, r.top, r.right, r.bottom) for r in (window, room)]
+    print("window and room", place)
+    assert window.bottom <= room.bottom and window.right <= room.right and window.top >= room.top, place
     ctypes.windll.user32.PostMessageW(handle, 0x10, 0, 0)          # WM_CLOSE
 assert app.wait(30) == 0
 assert saved(data)["state"]["salary"] == 7777

@@ -61,6 +61,10 @@ def title_bar(window, look: str, light: bool) -> None:
     AppHelper.callAfter(lambda: NSApp().setAppearance_(NSAppearance.appearanceNamed_(name) if name else None))
 
 
+def fit(window) -> None:
+    """A Mac keeps a new window inside its screen by itself."""
+
+
 def bring_forward(window) -> None:
     window.restore()
     window.show()

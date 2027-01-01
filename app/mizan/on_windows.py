@@ -91,6 +91,22 @@ def title_bar(window, look: str, light: bool) -> None:
         log.exception("title bar")
 
 
+def fit(window) -> None:
+    """No part of the window opens under the taskbar or past the edge of its screen."""
+    def move(native):
+        from System.Drawing import Rectangle
+        from System.Windows.Forms import FormWindowState, Screen
+        if native.WindowState != FormWindowState.Normal:
+            return
+        room, now = Screen.FromControl(native).WorkingArea, native.Bounds
+        width, height = min(now.Width, room.Width), min(now.Height, room.Height)
+        native.Bounds = Rectangle(max(room.X, min(now.X, room.Right - width)), max(room.Y, min(now.Y, room.Bottom - height)), width, height)
+    try:
+        _on_window(window, move)
+    except Exception:  # noqa: BLE001
+        log.exception("the window's place")
+
+
 def bring_forward(window) -> None:
     def front(native):
         from System.Windows.Forms import FormWindowState
