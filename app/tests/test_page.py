@@ -14,7 +14,7 @@ def amount(page, where):
 def write(page, where, value):
     el = page.locator(where)
     el.click()
-    page.keyboard.press("Control+A")
+    page.keyboard.press("ControlOrMeta+A")
     page.keyboard.type(str(value))
     page.keyboard.press("Enter")
 
@@ -155,6 +155,7 @@ def test_a_strange_file_changes_nothing(filled, tmp_path):
     (tmp_path / "x.json").write_text('{"a": 1}')
     filled.click("#btnSettings")
     filled.set_input_files("#fileInput", str(tmp_path / "x.json"))
+    filled.wait_for_selector("#confirmDialog[open]")          # a file is read in its own time
     assert "not a Mizan backup" in filled.inner_text("#confirmText")
     filled.click("#confirmOk")
     assert state(filled)["salary"] == 10000
