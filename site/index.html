@@ -64,20 +64,23 @@ nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-wi
 .left p { line-height: 1.5; } .left b { font-weight: 900; }
 .left button { font: 800 15px/1.4 Cairo, sans-serif; border: 0; border-radius: 99px; background: var(--ink); color: #fff; min-height: 46px; padding: 0 18px; cursor: pointer; white-space: nowrap; } .left button:hover { background: var(--green); } .left button[hidden] { display: none; }
 
-.shot { margin-top: 38px; border-radius: 14px; overflow: hidden; box-shadow: 0 34px 70px -34px #241b33b3, 0 0 0 1px #241b3326; } .shot img { width: 100%; }
+.shot { margin-top: 38px; border-radius: 14px; overflow: hidden; box-shadow: 0 34px 70px -34px #241b33b3, 0 0 0 1px #241b3326; } .shot > img, .win > img { width: 100%; }
+.bar { direction: ltr; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; background: #1f2224; color: #e9eeec; font-size: 13px; font-weight: 600; } .bar img { width: 17px; height: 17px; } .bar i { margin-inline-start: auto; width: 74px; height: 10px; background: linear-gradient(currentColor, currentColor) 0 5px / 10px 1.5px no-repeat, linear-gradient(45deg, #0000 46%, currentColor 46% 54%, #0000 54%) 100% 0 / 10px 10px no-repeat, linear-gradient(-45deg, #0000 46%, currentColor 46% 54%, #0000 54%) 100% 0 / 10px 10px no-repeat; }
+.day .bar { background: #eef1ed; color: #1d2a26; }
 .links { background: var(--green); color: #fff; } .links .lead { color: #cfe3da; }
 .links ul { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 0; }
 .links li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px clamp(28px, 5vw, 80px); align-items: center; padding: 26px 0; border-top: 1.5px solid #ffffff3d; }
 .links h3 { font-size: 23px; } .links li p { color: #cfe3da; }
 .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: 800; }
 .chain > span { background: #ffffff1f; border-radius: 10px; padding: 9px 14px; white-space: nowrap; } .chain .r { background: var(--note); color: var(--ink); } .chain i { font-style: normal; color: #a9cdbd; }
+html[lang=ar] .chain .to { transform: scaleX(-1); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 38px; } .two figure { margin: 0; } .two .shot { margin: 0; } figcaption { margin-top: 12px; color: var(--soft); }
 .home { background: var(--ink); color: #fff; } .home .in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: center; } .home .lead { color: #cbbfdc; }
 .home ul { margin: 0; padding: 0; list-style: none; } .home li { padding: 16px 0; border-bottom: 1.5px solid #ffffff2b; } .home li:last-child { border: 0; } .home li b { display: block; } .home li span { color: #cbbfdc; }
 .get { background: var(--note); } .get .two { gap: clamp(28px, 5vw, 72px); } .get ol { margin: 18px 0 0; padding-inline-start: 22px; } .get li { padding: 4px 0; } .get .btn { margin-top: 16px; }
 footer { padding: 34px var(--side) 46px; color: var(--soft); font-size: 15px; } footer p + p { margin-top: 6px; }
 @media (max-width: 1020px) { .hero { grid-template-columns: 1fr; } .home .in, .links li { grid-template-columns: 1fr; } }
-@media (max-width: 680px) { nav a.git { display: none; } nav a.help span { display: none; } nav a.help { padding: 0 13px; } .two { grid-template-columns: 1fr; } .rows { column-gap: 18px; } .left { flex-wrap: wrap; } .shot.wide { overflow-x: auto; } .shot.wide img { width: 860px; max-width: none; } .cta .btn { flex: 1 1 100%; justify-content: center; } }
+@media (max-width: 680px) { nav a.git { display: none; } nav a.help span { display: none; } nav a.help { padding: 0 13px; } .two { grid-template-columns: 1fr; } .rows { column-gap: 18px; } .left { flex-wrap: wrap; } .shot.wide { overflow-x: auto; } .shot.wide .win { width: 860px; } .cta .btn { flex: 1 1 100%; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { #beam, .pan { transition: none; } }
 </style>
 <script>
@@ -135,7 +138,7 @@ footer { padding: 34px var(--side) 46px; color: var(--soft); font-size: 15px; } 
   <h2><span class="en">One window, the whole month</span><span class="ar">نافذة واحدة للشهر كله</span></h2>
   <p class="lead en">It opens with ready rows at zero. Fill in yours, rename them, colour them, drag them or delete them. Undo goes back a hundred steps.</p>
   <p class="lead ar">يفتح بخانات جاهزة قيمتها صفر. املأ ما يخصك، وغيّر الأسماء والألوان والترتيب، أو احذف ما لا تحتاجه. وزر «تراجع» يعود بك مئة خطوة.</p>
-  <div class="shot wide"><img class="en" src="img/window-en.webp" width="1600" alt="Mizan's window filled with sample figures: income and savings, expenses, transfers and bills, and the year's tasks"><img class="ar" src="img/window-ar.webp" width="1600" alt="نافذة ميزان بأرقام للمثال: الدخل والادخار، والمصروفات والحوالات والفواتير، ومهام السنة"></div>
+  <div class="shot wide"><div class="win"><div class="bar" aria-hidden="true"><img src="img/icon.png" alt="">Mizan<i></i></div><img class="en" src="img/window-en.webp" width="2080" height="1372" alt="Mizan's window filled with sample figures: income and savings, expenses, transfers and bills, and the year's tasks"><img class="ar" src="img/window-ar.webp" width="2080" height="1372" alt="نافذة ميزان بأرقام للمثال: الدخل والادخار، والمصروفات والحوالات والفواتير، ومهام السنة"></div></div>
 </div></section>
 
 <section class="band links"><div class="in">
@@ -148,15 +151,15 @@ footer { padding: 34px var(--side) 46px; color: var(--soft); font-size: 15px; } 
     <li><div><h3><span class="en">The surplus moves where you need it</span><span class="ar">الفائض يذهب حيث تحتاجه</span></h3><p class="en">▲ adds part of it to this month's margin, ▼ to your savings. The margin can send what is left back to it.</p><p class="ar">▲ يضيف جزءًا منه إلى هامش هذا الشهر، و▼ إلى الادخار. ويعيد الهامش إليه ما يتبقى.</p></div>
       <div class="chain"><span><span class="en">Surplus</span><span class="ar">الفائض</span> 1,000</span><i>▼</i><span class="r"><span class="en">Savings</span><span class="ar">الادخار</span> +600</span><i>▲</i><span class="r"><span class="en">Margin</span><span class="ar">الهامش</span> +400</span></div></li>
     <li><div><h3><span class="en">One month can be different</span><span class="ar">شهر واحد مختلف</span></h3><p class="en">Change an amount for this month only. The usual one stays beside it.</p><p class="ar">عدّل مبلغًا لهذا الشهر وحده، ويبقى المبلغ المعتاد بجانبه.</p></div>
-      <div class="chain"><span><span class="en">Groceries</span><span class="ar">مشتريات المنزل</span> <s>1,500</s></span><i>→</i><span class="r">1,800</span></div></li>
+      <div class="chain"><span><span class="en">Groceries</span><span class="ar">مشتريات المنزل</span> <s>1,500</s></span><i class="to">→</i><span class="r">1,800</span></div></li>
   </ul>
 </div></section>
 
 <section class="band"><div class="in">
   <h2><span class="en">Light or dark, English or Arabic</span><span class="ar">فاتح أو داكن، بالعربية أو الإنجليزية</span></h2>
   <div class="two">
-    <figure><div class="shot"><img src="img/light.webp" alt="" width="1200"></div><figcaption><span class="en">The light look.</span><span class="ar">المظهر الفاتح.</span></figcaption></figure>
-    <figure><div class="shot"><img class="en" src="img/window-ar.webp" alt="" width="1600"><img class="ar" src="img/window-en.webp" alt="" width="1600"></div><figcaption><span class="en">Arabic is a full language here, the ready rows included.</span><span class="ar">الإنجليزية كاملة أيضًا، ومعها الخانات الجاهزة.</span></figcaption></figure>
+    <figure><div class="shot day"><div class="bar" aria-hidden="true"><img src="img/icon.png" alt="">Mizan<i></i></div><img class="en" src="img/light.webp" alt="" width="2080" height="1372"><img class="ar" src="img/light-ar.webp" alt="" width="2080" height="1372"></div><figcaption><span class="en">The light look.</span><span class="ar">المظهر الفاتح.</span></figcaption></figure>
+    <figure><div class="shot"><div class="bar" aria-hidden="true"><img src="img/icon.png" alt="">Mizan<i></i></div><img class="en" src="img/window-ar.webp" alt="" width="2080" height="1372"><img class="ar" src="img/window-en.webp" alt="" width="2080" height="1372"></div><figcaption><span class="en">Arabic is a full language here, the ready rows included.</span><span class="ar">الإنجليزية كاملة أيضًا، ومعها الخانات الجاهزة.</span></figcaption></figure>
   </div>
 </div></section>
 
