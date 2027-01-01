@@ -2,6 +2,8 @@
 
 Your whole monthly budget on one screen, for Windows and Mac: income, savings, expenses, transfers, bills and tasks, each one linked to the others.
 
+![Mizan's window with sample figures](docs/window.png)
+
 > The first version is on its way: the download buttons appear here with it.
 
 ## What it does
