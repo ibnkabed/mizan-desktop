@@ -48,6 +48,10 @@ def use(data: Path, steps: list, during=None) -> list:
     for picture in talk.glob("*.png"):
         shutil.copy(picture, PICTURES / picture.name)
     print(f"{time.time() - began:.1f} s", json.dumps(answers, ensure_ascii=False)[:600])
+    stacks = (talk / "stacks.txt").read_text(encoding="utf-8") if (talk / "stacks.txt").exists() else ""
+    log = data / "mizan.log"
+    if stacks or log.exists():
+        print("stacks and log:", stacks, log.read_text(encoding="utf-8") if log.exists() else "")
     assert code == 0, code
     assert not any(isinstance(a, dict) and "error" in a for a in answers), answers
     return answers
