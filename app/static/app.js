@@ -476,10 +476,13 @@
         } finally { restoringUndo = false; updateUndoButton(); }
     }
 
-    const selectAll = el => requestAnimationFrame(() => {
-        const r = document.createRange(); r.selectNodeContents(el);
-        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-    });
+    /* Selected at once, and again after the click has placed its caret; never over what was typed in between. */
+    const selectAll = el => {
+        const before = el.textContent;
+        const select = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+        select();
+        requestAnimationFrame(() => { if (document.activeElement === el && el.textContent === before) select(); });
+    };
     const enterBlur = e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } };
     function bindText(el, set) {
         el.addEventListener('input', () => { set(el.textContent); save(); });

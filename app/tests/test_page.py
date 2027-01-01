@@ -198,3 +198,13 @@ def test_nothing_overflows(filled, size, lang):
     filled.click("#btnSettings")
     box = filled.locator("#settingsDialog").bounding_box()
     assert box["x"] >= 0 and box["y"] >= 0 and box["x"] + box["width"] <= size[0] and box["y"] + box["height"] <= size[1], box
+
+
+def test_the_first_digit_typed_at_once_is_kept(filled):
+    """On a slow computer a digit can come before the next frame: the field's own selection must not swallow it."""
+    filled.evaluate("""async () => {
+        const el = document.getElementById('surplusAmt'); el.focus();
+        document.execCommand('insertText', false, '1');
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        document.execCommand('insertText', false, '250'); el.blur(); }""")
+    assert amount(filled, "#surplusAmt") == 1250

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mizan — your whole monthly budget on one screen</title>
+<meta name="description" content="A free monthly budget for Windows and Mac, in English and Arabic. Every section is linked to the others, and your figures stay in one file on your computer. ميزانية شهرية مجانية على Windows وMac، بالعربية والإنجليزية، أقسامها مترابطة وأرقامك في ملف واحد على جهازك.">
+<meta name="theme-color" content="#e9e2f1">
+<link rel="canonical" href="https://mizan-desktop.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mizan-desktop.pages.dev/">
+<meta property="og:title" content="Mizan — your whole monthly budget on one screen">
+<meta property="og:description" content="Free, for Windows and Mac, in English and Arabic. No account and no cloud.">
+<meta property="og:image" content="https://mizan-desktop.pages.dev/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400 900;font-display:block;src:url(fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400 900;font-display:block;src:url(fonts/cairo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400 900;font-display:block;src:url(fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root { --note: #e9e2f1; --fine: #c9b9dc; --ink: #241b33; --soft: #5a4f6b; --green: #1f5d48; --out: #c2452d; --white: #fff; --side: max(5vw, 20px); color-scheme: light; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; font: 500 17px/1.7 Cairo, "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--white); overflow-x: clip; }
+html[lang=ar] .en, html[lang=en] .ar { display: none !important; }
+h1, h2, h3, p, ol { margin: 0; text-wrap: pretty; }
+h1, h2 { font-weight: 900; text-wrap: balance; }
+h1 { font-size: clamp(40px, 5.2vw, 76px); line-height: 1.08; letter-spacing: -.02em; }
+h2 { font-size: clamp(30px, 3.4vw, 48px); line-height: 1.18; letter-spacing: -.01em; }
+html[lang=ar] h1 { line-height: 1.3; letter-spacing: 0; } html[lang=ar] h2 { line-height: 1.4; letter-spacing: 0; }
+h3 { font-size: 20px; font-weight: 800; line-height: 1.5; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+.in { max-width: 1240px; margin: 0 auto; }
+.band { padding: clamp(60px, 7.5vw, 112px) var(--side); }
+.lead { font-size: 19px; color: var(--soft); max-width: 34em; margin-top: 14px; }
+.tiny { font-size: 15px; color: var(--soft); }
+
+/* The top is a banknote: its colour, its fine engraved lines, and the scales the app is named after. */
+.note { background: var(--note); position: relative; padding: 20px var(--side) clamp(48px, 5vw, 76px); overflow: hidden; }
+.note > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.note .in { position: relative; }
+nav { display: flex; align-items: center; gap: 12px; }
+nav img { width: 44px; height: 44px; } nav b { flex: 1; font-size: 21px; font-weight: 900; }
+nav a, nav button { font: 700 15px/1.4 Cairo, sans-serif; color: var(--ink); background: #ffffffa6; border: 1.5px solid #241b3333; border-radius: 99px; min-height: 44px; padding: 0 17px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; cursor: pointer; white-space: nowrap; }
+nav a:hover, nav button:hover { background: var(--ink); color: var(--note); }
+nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); gap: clamp(32px, 4vw, 72px); align-items: center; padding-top: clamp(36px, 4.5vw, 64px); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 14px; }
+.btn { display: inline-flex; align-items: center; min-height: 56px; padding: 8px 26px; border-radius: 99px; font-weight: 800; text-decoration: none; background: var(--green); color: #fff; }
+.btn:hover { background: #143f31; }
+.btn.line { background: none; color: var(--green); box-shadow: inset 0 0 0 2px var(--green); } .btn.line:hover { background: var(--green); color: #fff; }
+
+.scale { background: #ffffffd9; border: 1.5px solid #241b3326; border-radius: 26px; padding: 22px clamp(16px, 2.4vw, 30px) 20px; }
+.scale svg { display: block; width: 100%; height: auto; direction: ltr; }
+#beam { transition: transform .7s cubic-bezier(.3, 1.5, .5, 1); transform-origin: 300px 62px; transform-box: view-box; }
+.pan { transition: transform .7s cubic-bezier(.3, 1.5, .5, 1); transform-box: view-box; }
+.scale text { font: 800 15px Cairo, sans-serif; text-anchor: middle; fill: var(--ink); } .scale text.n { font-size: 27px; font-weight: 900; }
+.rows { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 26px; margin-top: 10px; }
+.rows label { display: grid; grid-template-columns: 1fr auto; align-items: center; font-size: 15px; font-weight: 700; padding-top: 6px; }
+.rows output { font-variant-numeric: tabular-nums; font-weight: 900; direction: ltr; }
+.rows input { grid-column: 1 / -1; width: 100%; height: 26px; margin: 0; accent-color: var(--green); cursor: pointer; } .rows .o input { accent-color: var(--out); }
+.left { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1.5px solid #241b3326; min-height: 72px; }
+.left p { line-height: 1.5; } .left b { font-weight: 900; }
+.left button { font: 800 15px/1.4 Cairo, sans-serif; border: 0; border-radius: 99px; background: var(--ink); color: #fff; min-height: 46px; padding: 0 18px; cursor: pointer; white-space: nowrap; } .left button:hover { background: var(--green); } .left button[hidden] { display: none; }
+
+.shot { margin-top: 38px; border-radius: 14px; overflow: hidden; box-shadow: 0 34px 70px -34px #241b33b3, 0 0 0 1px #241b3326; } .shot img { width: 100%; }
+.links { background: var(--green); color: #fff; } .links .lead { color: #cfe3da; }
+.links ul { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 0; }
+.links li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px clamp(28px, 5vw, 80px); align-items: center; padding: 26px 0; border-top: 1.5px solid #ffffff3d; }
+.links h3 { font-size: 23px; } .links li p { color: #cfe3da; }
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: 800; }
+.chain span { background: #ffffff1f; border-radius: 10px; padding: 9px 14px; white-space: nowrap; } .chain .r { background: var(--note); color: var(--ink); } .chain i { font-style: normal; color: #a9cdbd; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 38px; } .two figure { margin: 0; } .two .shot { margin: 0; } figcaption { margin-top: 12px; color: var(--soft); }
+.home { background: var(--ink); color: #fff; } .home .in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: center; } .home .lead { color: #cbbfdc; }
+.home ul { margin: 0; padding: 0; list-style: none; } .home li { padding: 16px 0; border-bottom: 1.5px solid #ffffff2b; } .home li:last-child { border: 0; } .home li b { display: block; } .home li span { color: #cbbfdc; }
+.get { background: var(--note); } .get .two { gap: clamp(28px, 5vw, 72px); } .get ol { margin: 18px 0 0; padding-inline-start: 22px; } .get li { padding: 4px 0; } .get .btn { margin-top: 16px; }
+footer { padding: 34px var(--side) 46px; color: var(--soft); font-size: 15px; } footer p + p { margin-top: 6px; }
+@media (max-width: 1020px) { .hero { grid-template-columns: 1fr; } .home .in, .links li { grid-template-columns: 1fr; } }
+@media (max-width: 680px) { nav a.git { display: none; } nav a.help span { display: none; } nav a.help { padding: 0 13px; } .two { grid-template-columns: 1fr; } .rows { column-gap: 18px; } .left { flex-wrap: wrap; } .shot.wide { overflow-x: auto; } .shot.wide img { width: 860px; max-width: none; } .cta .btn { flex: 1 1 100%; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { #beam, .pan { transition: none; } }
+</style>
+<script>
+(function () {
+  var asked = new URLSearchParams(location.search).get("lang"), kept = null;
+  try { kept = localStorage.getItem("lang"); } catch (e) {}
+  var lang = asked === "ar" || asked === "en" ? asked : kept === "ar" ? "ar" : "en";          // English until the visitor presses «العربية»
+  window.say = function (to, keep) { document.documentElement.lang = to; document.documentElement.dir = to === "ar" ? "rtl" : "ltr"; if (keep) try { localStorage.setItem("lang", to); } catch (e) {} if (window.weigh) weigh(); };
+  say(lang);
+})();
+</script>
+</head>
+<body>
+<header class="note"><canvas aria-hidden="true"></canvas><div class="in">
+  <nav>
+    <img src="img/icon.png" alt="" width="44" height="44"><b><span class="en">Mizan</span><span class="ar">ميزان</span></b>
+    <a class="git" href="https://github.com/ibnkabed/mizan-desktop">GitHub</a>
+    <a class="help en" href="https://ibnkabed-support.pages.dev/?app=mizan-desktop&amp;lang=en" target="_blank" rel="noopener" aria-label="Support"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/><path d="M9 10h8M9 14h5"/></svg><span>Support</span></a>
+    <a class="help ar" href="https://ibnkabed-support.pages.dev/?app=mizan-desktop&amp;lang=ar" target="_blank" rel="noopener" aria-label="الدعم الفني"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/><path d="M9 10h8M9 14h5"/></svg><span>الدعم الفني</span></a>
+    <button class="en" type="button" onclick="say('ar', 1)" lang="ar">العربية</button><button class="ar" type="button" onclick="say('en', 1)" lang="en">English</button>
+  </nav>
+  <div class="hero">
+    <div>
+      <h1><span class="en">Know what is left before you spend it</span><span class="ar">اعرف المتبقي قبل أن تصرفه</span></h1>
+      <p class="lead en">Mizan puts your whole month in one window: income, savings, expenses, transfers and tasks. Change one number and the rest follow.</p>
+      <p class="lead ar">يضع ميزان شهرك كله في نافذة واحدة: الدخل والادخار والمصروفات والحوالات والمهام. غيّر رقمًا واحدًا فيتبعه الباقي.</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/ibnkabed/mizan-desktop/releases/latest/download/Mizan-Desktop.exe"><span class="en">Download for Windows</span><span class="ar">تنزيل لنظام Windows</span></a>
+        <a class="btn line" href="https://github.com/ibnkabed/mizan-desktop/releases/latest/download/Mizan-Desktop-Mac.dmg"><span class="en">Download for Mac</span><span class="ar">تنزيل لنظام Mac</span></a>
+      </div>
+      <p class="tiny en">Free and open source. No account. Windows 10 or 11, or a Mac with Apple silicon.</p>
+      <p class="tiny ar">مجاني ومفتوح المصدر وبلا حساب. يعمل على Windows 10 أو 11، وعلى أجهزة Mac بمعالجات Apple.</p>
+    </div>
+    <div class="scale" role="group" aria-labelledby="try">
+      <svg viewBox="0 0 600 262" aria-hidden="true">
+        <path d="M300 62V228M232 236Q300 214 368 236Z" fill="#241b33" stroke="#241b33" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+        <g id="beam"><path d="M112 62Q206 40 300 62Q394 40 488 62" fill="none" stroke="#241b33" stroke-width="9" stroke-linecap="round"/></g>
+        <g class="pan" id="panIn"><path d="M112 62L52 158M112 62L172 158" stroke="#241b33" stroke-width="2.5"/><path d="M36 158H188Q180 204 112 204Q44 204 36 158Z" fill="#1f5d48"/><text x="112" y="126" class="n" id="nIn"></text><text x="112" y="186" id="tIn" style="fill:#fff"></text></g>
+        <g class="pan" id="panOut"><path d="M488 62L428 158M488 62L548 158" stroke="#241b33" stroke-width="2.5"/><path d="M412 158H564Q556 204 488 204Q420 204 412 158Z" fill="#c2452d"/><text x="488" y="126" class="n" id="nOut"></text><text x="488" y="186" id="tOut" style="fill:#fff"></text></g>
+        <circle cx="300" cy="62" r="15" fill="#e9e2f1" stroke="#241b33" stroke-width="7"/>
+      </svg>
+      <p class="tiny" id="try"><span class="en">Try it: move a slider and watch the scales.</span><span class="ar">جرّب: حرّك أي شريط وراقب الميزان.</span></p>
+      <div class="rows">
+        <label><span><span class="en">Income</span><span class="ar">الدخل</span></span><output></output><input type="range" data-k="in" min="3000" max="15000" step="100" value="9000"></label>
+        <label class="o"><span><span class="en">Monthly savings</span><span class="ar">الادخار الشهري</span></span><output></output><input type="range" data-k="save" min="0" max="5000" step="100" value="1500"></label>
+        <label class="o"><span><span class="en">Rent and bills</span><span class="ar">الإيجار والفواتير</span></span><output></output><input type="range" data-k="a" min="0" max="7000" step="100" value="3200"></label>
+        <label class="o"><span><span class="en">Groceries and spending</span><span class="ar">المشتريات والمصروف</span></span><output></output><input type="range" data-k="b" min="0" max="7000" step="100" value="2900"></label>
+      </div>
+      <div class="left" aria-live="polite"><p id="told"></p><button type="button" id="send"><span class="en">▼ To savings</span><span class="ar">▼ إلى الادخار</span></button></div>
+    </div>
+  </div>
+</div></header>
+
+<section class="band"><div class="in">
+  <h2><span class="en">One window, the whole month</span><span class="ar">نافذة واحدة للشهر كله</span></h2>
+  <p class="lead en">It opens with ready rows at zero. Fill in yours, rename them, colour them, drag them or delete them. Undo goes back a hundred steps.</p>
+  <p class="lead ar">يفتح بخانات جاهزة قيمتها صفر. املأ ما يخصك، وغيّر الأسماء والألوان والترتيب، أو احذف ما لا تحتاجه. وزر «تراجع» يعود بك مئة خطوة.</p>
+  <div class="shot wide"><img class="en" src="img/window-en.webp" width="1600" alt="Mizan's window filled with sample figures: income and savings, expenses, transfers and bills, and the year's tasks"><img class="ar" src="img/window-ar.webp" width="1600" alt="نافذة ميزان بأرقام للمثال: الدخل والادخار، والمصروفات والحوالات والفواتير، ومهام السنة"></div>
+</div></section>
+
+<section class="band links"><div class="in">
+  <h2><span class="en">You type a number once</span><span class="ar">تكتب الرقم مرة واحدة</span></h2>
+  <ul>
+    <li><div><h3><span class="en">The margin counts itself</span><span class="ar">الهامش يُحسب وحده</span></h3><p class="en">The last row of your expenses always shows what they leave.</p><p class="ar">آخر خانة في المصروفات تعرض دائمًا ما يتبقى منها.</p></div>
+      <div class="chain"><span><span class="en">To spend</span><span class="ar">للصرف</span> 7,500</span><i>−</i><span><span class="en">Expenses</span><span class="ar">المصروفات</span> 6,100</span><i>=</i><span class="r"><span class="en">Margin</span><span class="ar">الهامش</span> 1,400</span></div></li>
+    <li><div><h3><span class="en">Transfers add themselves up</span><span class="ar">الحوالات تجمع نفسها</span></h3><p class="en">Expenses and a transfer with the same source, such as “Bills”, are linked.</p><p class="ar">المصروفات والحوالة التي تحمل المصدر نفسه، مثل «الفواتير»، مترابطة.</p></div>
+      <div class="chain"><span><span class="en">Electricity</span><span class="ar">الكهرباء</span> 300</span><i>+</i><span><span class="en">Internet</span><span class="ar">الإنترنت</span> 250</span><i>=</i><span class="r"><span class="en">To bills</span><span class="ar">إلى الفواتير</span> 550</span></div></li>
+    <li><div><h3><span class="en">The surplus moves where you need it</span><span class="ar">الفائض يذهب حيث تحتاجه</span></h3><p class="en">▲ adds part of it to this month's margin, ▼ to your savings. The margin can send what is left back to it.</p><p class="ar">▲ يضيف جزءًا منه إلى هامش هذا الشهر، و▼ إلى الادخار. ويعيد الهامش إليه ما يتبقى.</p></div>
+      <div class="chain"><span><span class="en">Surplus</span><span class="ar">الفائض</span> 1,000</span><i>▼</i><span class="r"><span class="en">Savings</span><span class="ar">الادخار</span> +600</span><i>▲</i><span class="r"><span class="en">Margin</span><span class="ar">الهامش</span> +400</span></div></li>
+    <li><div><h3><span class="en">One month can be different</span><span class="ar">شهر واحد مختلف</span></h3><p class="en">Change an amount for this month only. The usual one stays beside it.</p><p class="ar">عدّل مبلغًا لهذا الشهر وحده، ويبقى المبلغ المعتاد بجانبه.</p></div>
+      <div class="chain"><span><span class="en">Groceries</span><span class="ar">مشتريات المنزل</span> <s>1,500</s></span><i>→</i><span class="r">1,800</span></div></li>
+  </ul>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2><span class="en">Light or dark, English or Arabic</span><span class="ar">فاتح أو داكن، بالعربية أو الإنجليزية</span></h2>
+  <div class="two">
+    <figure><div class="shot"><img src="img/light.webp" alt="" width="1200"></div><figcaption><span class="en">The light look.</span><span class="ar">المظهر الفاتح.</span></figcaption></figure>
+    <figure><div class="shot"><img class="en" src="img/window-ar.webp" alt="" width="1600"><img class="ar" src="img/window-en.webp" alt="" width="1600"></div><figcaption><span class="en">Arabic is a full language here, the ready rows included.</span><span class="ar">الإنجليزية كاملة أيضًا، ومعها الخانات الجاهزة.</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band home"><div class="in">
+  <div><h2><span class="en">Your figures never leave your computer</span><span class="ar">أرقامك لا تغادر جهازك</span></h2>
+  <p class="lead en">There is no account, no cloud and no tracking. Mizan works with the internet switched off.</p><p class="lead ar">لا حساب ولا سحابة ولا تتبّع. ويعمل ميزان والإنترنت مفصول.</p></div>
+  <ul>
+    <li><b><span class="en">One file</span><span class="ar">ملف واحد</span></b><span class="en">Settings opens the folder it is kept in.</span><span class="ar">تفتح الإعدادات المجلد المحفوظ فيه.</span></li>
+    <li><b><span class="en">A backup whenever you want</span><span class="ar">نسخة احتياطية متى شئت</span></b><span class="en">Save it anywhere, and bring it back on another computer.</span><span class="ar">احفظها أينما تريد، واستعدها على كمبيوتر آخر.</span></li>
+    <li><b><span class="en">On your phone too</span><span class="ar">وعلى جوالك</span></b><span class="en">A backup from <a href="https://downloadal.pages.dev">Mizan for iPhone and Android</a> opens here. The two do not sync.</span><span class="ar">النسخة الاحتياطية من <a href="https://downloadal.pages.dev">ميزان للجوال</a> تُفتح هنا. ولا توجد مزامنة بينهما.</span></li>
+  </ul>
+</div></section>
+
+<section class="band get" id="get"><div class="in">
+  <h2><span class="en">Get Mizan</span><span class="ar">نزّل ميزان</span></h2>
+  <div class="two">
+    <div><h3>Windows</h3>
+      <ol class="en"><li>Open the file after it downloads. There is nothing to install.</li><li>If SmartScreen shows a message, choose More info, then Run anyway.</li></ol>
+      <ol class="ar"><li>افتح الملف بعد تنزيله، ولا يحتاج إلى تثبيت.</li><li>إن ظهرت رسالة SmartScreen فاضغط «مزيد من المعلومات» ثم «تشغيل على أي حال».</li></ol>
+      <a class="btn" href="https://github.com/ibnkabed/mizan-desktop/releases/latest/download/Mizan-Desktop.exe"><span class="en">Download for Windows</span><span class="ar">تنزيل لنظام Windows</span></a></div>
+    <div><h3>Mac</h3>
+      <ol class="en"><li>Open it, drag Mizan to Applications, then open Mizan.</li><li>The first time, go to System Settings › Privacy &amp; Security and press Open Anyway.</li></ol>
+      <ol class="ar"><li>افتحه واسحب Mizan إلى «التطبيقات»، ثم افتح Mizan.</li><li>في المرة الأولى افتح إعدادات النظام ‹ الخصوصية والأمن، واضغط «فتح على أي حال».</li></ol>
+      <a class="btn" href="https://github.com/ibnkabed/mizan-desktop/releases/latest/download/Mizan-Desktop-Mac.dmg"><span class="en">Download for Mac</span><span class="ar">تنزيل لنظام Mac</span></a></div>
+  </div>
+  <p class="tiny en" style="margin-top:30px">These messages appear because the app carries no paid signing certificate. Its source is open for anyone to read.</p>
+  <p class="tiny ar" style="margin-top:30px">تظهر هذه الرسائل لأن التطبيق بلا شهادة توقيع مدفوعة. ومصدره مفتوح لمن أراد قراءته.</p>
+</div></section>
+
+<footer><div class="in">
+  <p><a href="https://github.com/ibnkabed/mizan-desktop"><span class="en">Source on GitHub</span><span class="ar">المصدر على GitHub</span></a> · <a class="en" href="https://ibnkabed-support.pages.dev/?app=mizan-desktop&amp;lang=en" target="_blank" rel="noopener">Support</a><a class="ar" href="https://ibnkabed-support.pages.dev/?app=mizan-desktop&amp;lang=ar" target="_blank" rel="noopener">الدعم الفني</a> · <a href="https://ibnkabed.github.io"><span class="en">More apps</span><span class="ar">تطبيقات أخرى</span></a></p>
+  <p><span class="en">Free software under the <a href="https://github.com/ibnkabed/mizan-desktop/blob/main/LICENSE">MIT license</a>.</span><span class="ar">برنامج حر <a href="https://github.com/ibnkabed/mizan-desktop/blob/main/LICENSE">برخصة <bdi>MIT</bdi></a>.</span></p>
+  <p><bdi dir="ltr">Copyright (c) 2026 IbnKabed</bdi></p>
+</div></footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, all = [].slice.call(document.querySelectorAll(".rows input")), by = {}, sent = false;
+  all.forEach(function (i) { by[i.dataset.k] = i; });
+  var fmt = function (n) { return n.toLocaleString("en-US"); };
+  window.weigh = function () {
+    var ar = document.documentElement.lang === "ar", v = {};
+    all.forEach(function (i) { v[i.dataset.k] = +i.value; i.parentNode.querySelector("output").textContent = fmt(+i.value); });
+    var out = v.save + v.a + v.b, left = v.in - out, tilt = Math.max(-11, Math.min(11, -left / v.in * 26));
+    var side = Math.PI / 180 * tilt, dx = 188 * (1 - Math.cos(side)), dy = 188 * Math.sin(side);
+    $("beam").style.transform = "rotate(" + tilt + "deg)";
+    $("panIn").style.transform = "translate(" + dx + "px," + -dy + "px)";
+    $("panOut").style.transform = "translate(" + -dx + "px," + dy + "px)";
+    $("nIn").textContent = fmt(v.in); $("nOut").textContent = fmt(out);
+    $("tIn").textContent = ar ? "يدخل" : "Comes in"; $("tOut").textContent = ar ? "يخرج" : "Goes out";
+    var told = $("told"), b = document.createElement("b");
+    b.textContent = fmt(Math.abs(left)); told.textContent = "";
+    if (left > 0) told.append(ar ? "هامشك " : "Your margin is ", b, ar ? ". يمكنك إرساله إلى الادخار." : ". You can send it to your savings.");
+    else if (left < 0) told.append(ar ? "تجاوزت دخلك بمقدار " : "You are over by ", b, ar ? ". خفّف من خانة أخرى." : ". Take it from another row.");
+    else told.textContent = sent ? (ar ? "تعادلت الكفتان، والباقي صار في ادخارك." : "Balanced. What was left is now in your savings.") : (ar ? "تعادلت الكفتان: لكل مبلغ مكانه." : "Balanced: every amount has its place.");
+    $("send").hidden = !(left > 0 && v.save + left <= +by.save.max);
+  };
+  all.forEach(function (i) { i.addEventListener("input", function () { sent = false; weigh(); }); });
+  $("send").addEventListener("click", function () { by.save.value = +by.save.value + (+by.in.value - by.save.value - by.a.value - by.b.value); sent = true; weigh(); });
+  weigh();
+  /* The engraved rosettes of a banknote, drawn by the curve engraving machines draw. */
+  var canvas = document.querySelector(".note canvas"), pen = canvas.getContext("2d");
+  function engrave() {
+    var w = canvas.clientWidth, h = canvas.clientHeight, r = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = w * r; canvas.height = h * r; pen.scale(r, r); pen.strokeStyle = "#c9b9dc"; pen.lineWidth = .7;
+    [[w * .03, h * .98, Math.min(w * .32, 430), 18], [w * .99, h * .04, Math.min(w * .3, 400), 14]].forEach(function (c) {
+      for (var k = 0; k < 16; k++) { pen.beginPath(); for (var t = 0; t <= 720; t++) { var a = t / 720 * Math.PI * 2, q = c[2] * (.62 + .022 * k) * (1 + .2 * Math.sin(a * c[3] + k * .42)) * (1 - k * .035); pen.lineTo(c[0] + q * Math.cos(a), c[1] + q * Math.sin(a)); } pen.stroke(); }
+    });
+  }
+  engrave(); addEventListener("resize", engrave);
+})();
+</script>
+</body>
+</html>
