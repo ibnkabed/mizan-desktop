@@ -2,11 +2,11 @@
 
 Your whole monthly budget on one screen, for Windows and Mac: income, savings, expenses, transfers, bills and tasks, each one linked to the others.
 
-![Mizan's window with sample figures](docs/window.png)
+[![Mizan in one minute (watch on YouTube)](docs/demo.gif)](https://youtu.be/4E5q9YGBzPI)
 
 [![Download Mizan for Windows](https://img.shields.io/badge/Download-Windows-1E5BD8?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ibnkabed/mizan-desktop/releases/latest/download/Mizan-Desktop.exe) [![Download Mizan for Mac](https://img.shields.io/badge/Download-Mac-111111?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/ibnkabed/mizan-desktop/releases/latest/download/Mizan-Desktop-Mac.dmg)
 
-[Website](https://mizan-desktop.pages.dev) · Free and open source
+[Website](https://mizan-desktop.pages.dev) · [Watch the video on YouTube](https://youtu.be/4E5q9YGBzPI) · Free and open source
 
 ## What it does
 
@@ -18,6 +18,8 @@ Your whole monthly budget on one screen, for Windows and Mac: income, savings, e
 - **Tasks with their own money.** Group the year's purchases, tick what is done, and see what is left to pay.
 - **Ready rows at zero.** Rename, recolour, drag or delete any of them, or start empty. Undo goes back a hundred steps.
 - **English and Arabic,** dark and light.
+
+![Mizan's window with sample figures](docs/window.png)
 
 ## Private by design
 
