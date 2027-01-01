@@ -56,11 +56,11 @@ def starts_with_the_computer() -> bool:
     if MAC:
         return (Path.home() / "Library/LaunchAgents/io.github.ibnkabed.mizandesktop.plist").exists()
     import winreg
-    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Run") as key:
-        try:
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Run") as key:
             return str(PROGRAM).lower() in winreg.QueryValueEx(key, "Mizan Desktop")[0].lower()
-        except FileNotFoundError:
-            return False
+    except FileNotFoundError:
+        return False
 
 
 def saved(data: Path) -> dict:
