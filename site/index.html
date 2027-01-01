@@ -77,7 +77,7 @@ html[lang=ar] .chain .to { transform: scaleX(-1); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 38px; } .two figure { margin: 0; } .two .shot { margin: 0; } figcaption { margin-top: 12px; color: var(--soft); }
 .home { background: var(--ink); color: #fff; } .home .in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: center; } .home .lead { color: #cbbfdc; }
 .home ul { margin: 0; padding: 0; list-style: none; } .home li { padding: 16px 0; border-bottom: 1.5px solid #ffffff2b; } .home li:last-child { border: 0; } .home li b { display: block; } .home li span { color: #cbbfdc; }
-.get { background: var(--note); } .get .two { gap: clamp(28px, 5vw, 72px); } .get ol { margin: 18px 0 0; padding-inline-start: 22px; } .get li { padding: 4px 0; } .get .btn { margin-top: 16px; }
+.get { background: var(--note); } .get .two { gap: clamp(28px, 5vw, 72px); } .get ol { margin: 18px 0 0; padding-inline-start: 22px; } .get li { padding: 4px 0; } .get .btn { margin-top: 16px; } .get .two .btn:has(+ .btn) { margin-inline-end: 10px; } .get ol a { color: inherit; } #phone { scroll-margin-top: 24px; }
 footer { padding: 34px var(--side) 46px; color: var(--soft); font-size: 15px; } footer p + p { margin-top: 6px; }
 @media (max-width: 1020px) { .hero { grid-template-columns: 1fr; } .home .in, .links li { grid-template-columns: 1fr; } }
 @media (max-width: 680px) { nav a.git { display: none; } nav a.help span { display: none; } nav a.help { padding: 0 13px; } .two { grid-template-columns: 1fr; } .rows { column-gap: 18px; } .left { flex-wrap: wrap; } .shot.wide { overflow-x: auto; } .shot.wide .win { width: 860px; } .cta .btn { flex: 1 1 100%; justify-content: center; } }
@@ -111,8 +111,8 @@ footer { padding: 34px var(--side) 46px; color: var(--soft); font-size: 15px; } 
         <a class="btn" href="https://github.com/ibnkabed/mizan-desktop/releases/latest/download/Mizan-Desktop.exe"><span class="en">Download for Windows</span><span class="ar">تنزيل لنظام Windows</span></a>
         <a class="btn line" href="https://github.com/ibnkabed/mizan-desktop/releases/latest/download/Mizan-Desktop-Mac.dmg"><span class="en">Download for Mac</span><span class="ar">تنزيل لنظام Mac</span></a>
       </div>
-      <p class="tiny en">Free and open source. No account. Windows 10 or 11, or a Mac with Apple silicon.</p>
-      <p class="tiny ar">مجاني ومفتوح المصدر وبلا حساب. يعمل على Windows 10 أو 11، وعلى أجهزة Mac بمعالجات Apple.</p>
+      <p class="tiny en">Free and open source. No account. Windows 10 or 11, or a Mac with Apple silicon. Also for <a href="#phone">iPhone and Android</a>.</p>
+      <p class="tiny ar">مجاني ومفتوح المصدر وبلا حساب. يعمل على Windows 10 أو 11، وعلى أجهزة Mac بمعالجات Apple. ومتوفر <a href="#phone">لأجهزة iPhone وAndroid</a>.</p>
     </div>
     <div class="scale" role="group" aria-labelledby="try">
       <svg viewBox="0 20 600 242" aria-hidden="true">
@@ -169,7 +169,7 @@ footer { padding: 34px var(--side) 46px; color: var(--soft); font-size: 15px; } 
   <ul>
     <li><b><span class="en">One file</span><span class="ar">ملف واحد</span></b><span class="en">Settings opens the folder it is kept in.</span><span class="ar">تفتح الإعدادات المجلد المحفوظ فيه.</span></li>
     <li><b><span class="en">A backup whenever you want</span><span class="ar">نسخة احتياطية متى شئت</span></b><span class="en">Save it anywhere, and bring it back on another computer.</span><span class="ar">احفظها أينما تريد، واستعدها على كمبيوتر آخر.</span></li>
-    <li><b><span class="en">On your phone too</span><span class="ar">وعلى جوالك</span></b><span class="en">A backup from <a href="https://downloadal.pages.dev">Mizan for iPhone and Android</a> opens here. The two do not sync.</span><span class="ar">النسخة الاحتياطية من <a href="https://downloadal.pages.dev">ميزان للجوال</a> تُفتح هنا. ولا توجد مزامنة بينهما.</span></li>
+    <li><b><span class="en">On your phone too</span><span class="ar">وعلى جوالك</span></b><span class="en">A backup from <a href="#phone">Mizan for iPhone and Android</a> opens here. The two do not sync.</span><span class="ar">النسخة الاحتياطية من <a href="#phone">ميزان للجوال</a> تُفتح هنا. ولا توجد مزامنة بينهما.</span></li>
   </ul>
 </div></section>
 
@@ -184,6 +184,14 @@ footer { padding: 34px var(--side) 46px; color: var(--soft); font-size: 15px; } 
       <ol class="en"><li>Open it, drag Mizan to Applications, then open Mizan.</li><li>The first time, go to System Settings › Privacy &amp; Security and press Open Anyway.</li></ol>
       <ol class="ar"><li>افتحه واسحب Mizan إلى «التطبيقات»، ثم افتح Mizan.</li><li>في المرة الأولى افتح إعدادات النظام ‹ الخصوصية والأمن، واضغط «فتح على أي حال».</li></ol>
       <a class="btn" href="https://github.com/ibnkabed/mizan-desktop/releases/latest/download/Mizan-Desktop-Mac.dmg"><span class="en">Download for Mac</span><span class="ar">تنزيل لنظام Mac</span></a></div>
+    <div id="phone"><h3>Android</h3>
+      <ol class="en"><li>Download the file on the phone and open it.</li><li>The first time, allow your browser to install apps.</li></ol>
+      <ol class="ar"><li>نزّل الملف من الجوال وافتحه.</li><li>في المرة الأولى اسمح للمتصفح بتثبيت التطبيقات.</li></ol>
+      <a class="btn" href="https://github.com/ibnkabed/mizan-app/releases/latest/download/Mizan.apk"><span class="en">Download for Android</span><span class="ar">تنزيل لأجهزة Android</span></a></div>
+    <div><h3>iPhone</h3>
+      <ol class="en"><li>Install <a href="https://downloadal.pages.dev">Downloadal</a> on your computer. It is free.</li><li>Download the iPhone file there, connect the iPhone by cable and press Install.</li></ol>
+      <ol class="ar"><li>ثبّت <a href="https://downloadal.pages.dev">Downloadal</a> على الكمبيوتر، وهو مجاني.</li><li>نزّل ملف iPhone على الكمبيوتر، ثم وصّل الجوال بالكيبل واضغط «تثبيت».</li></ol>
+      <a class="btn" href="https://github.com/ibnkabed/mizan-app/releases/latest/download/Mizan-unsigned.ipa"><span class="en">Download for iPhone</span><span class="ar">تنزيل لأجهزة iPhone</span></a></div>
   </div>
   <p class="tiny en" style="margin-top:30px">These messages appear because the app carries no paid signing certificate. Its source is open for anyone to read.</p>
   <p class="tiny ar" style="margin-top:30px">تظهر هذه الرسائل لأن التطبيق بلا شهادة توقيع مدفوعة. ومصدره مفتوح لمن أراد قراءته.</p>
