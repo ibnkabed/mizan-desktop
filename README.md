@@ -4,7 +4,9 @@ Your whole monthly budget on one screen, for Windows and Mac: income, savings, e
 
 ![Mizan's window with sample figures](docs/window.png)
 
-> The first version is on its way: the download buttons appear here with it.
+[![Download Mizan for Windows](https://img.shields.io/badge/Download-Windows-1E5BD8?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ibnkabed/mizan-desktop/releases/latest/download/Mizan-Desktop.exe) [![Download Mizan for Mac](https://img.shields.io/badge/Download-Mac-111111?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/ibnkabed/mizan-desktop/releases/latest/download/Mizan-Desktop-Mac.dmg)
+
+[Website](https://mizan-desktop.pages.dev) · Free and open source
 
 ## What it does
 
@@ -22,6 +24,12 @@ Your whole monthly budget on one screen, for Windows and Mac: income, savings, e
 No account, no cloud, no ads, no tracking. Your budget is one file on your computer; Settings opens its folder, saves a backup and brings one back, on another computer too. A backup from [Mizan for iPhone and Android](https://github.com/ibnkabed/mizan-app) opens here as well. Nothing is sent anywhere: the only link that leaves the app is Support, which opens in your browser and tells the page the app's name, version, system and language.
 
 Where the file is: `%APPDATA%\IbnKabed\Mizan Desktop` on Windows, `~/Library/Application Support/Mizan Desktop` on a Mac.
+
+## Install
+
+**Windows 10 or 11.** Open `Mizan-Desktop.exe`; there is nothing to install. It carries no paid signing certificate, so if Windows shows a warning, press **More info**, then **Run anyway**.
+
+**Mac with Apple silicon, macOS 12 or later.** Open `Mizan-Desktop-Mac.dmg` and drag Mizan to Applications. The first time, open **System Settings › Privacy & Security** and press **Open Anyway**.
 
 ## Support
 
