@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import socket
 import sys
 import threading
 import webbrowser
@@ -115,6 +116,9 @@ class Window:
         self.window.events.closing += self._closing
         self.window.events.shown += lambda: self.system.title_bar(self.window, kept.get("look", "dark"), bool(kept.get("light")))
         self.window.events.shown += lambda: self.system.fit(self.window)
+        # The page's own server, on this computer alone, asks the network for the computer's name as it starts: some Macs
+        # wait many seconds for an answer nobody uses, with the window still empty.
+        socket.getfqdn = lambda name="": name or "localhost"
         webview.start(after, gui=self.system.GUI, private_mode=False, storage_path=str(self.store.where / "webview"),
                       icon=str(ROOT / "assets" / "app.ico"))
 
